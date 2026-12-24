@@ -1,0 +1,18 @@
+{
+  "geode": "5.9.0",
+  "gd": { "android": "2.2081" },
+  "id": "adrixnj12-ui.auto-deco",
+  "name": "Auto Deco",
+  "version": "v1.0.0",
+  "developer": "adrixnj12-ui",
+  "description": "Auto deco normal y con IA (Gemini) en el editor.",
+  "settings": {
+    "style": { "type": "string", "name": "Estilo", "default": "Neon", "one-of": ["Neon", "Moderno", "Tech"] },
+    "color": { "type": "int", "name": "Canal de color", "default": 1, "min": 1, "max": 999 },
+    "id-a": { "type": "int", "name": "ID pieza A (brillo)", "default": 503, "min": 1, "max": 5000 },
+    "id-b": { "type": "int", "name": "ID pieza B (borde)", "default": 1764, "min": 1, "max": 5000 },
+    "id-c": { "type": "int", "name": "ID pieza C (detalle)", "default": 725, "min": 1, "max": 5000 },
+    "api-key": { "type": "string", "name": "Clave de Gemini", "default": "" },
+    "model": { "type": "string", "name": "Modelo de Gemini", "default": "gemini-flash-latest" }
+  }
+}
