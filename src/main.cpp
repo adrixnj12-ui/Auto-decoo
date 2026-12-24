@@ -35,11 +35,12 @@ class $modify(DecoEditorUI, EditorUI) {
             auto sprite = ButtonSprite::create(text);
             sprite->setScale(0.5f);
             auto button = CCMenuItemSpriteExtra::create(sprite, this, handler);
-            button->setPosition({30.f, y});
+            button->setPosition({75.f, y});
             menu->addChild(button);
         };
         addButton("Deco", menu_selector(DecoEditorUI::onNormal), win.height / 2 + 45.f);
         addButton("IA", menu_selector(DecoEditorUI::onAI), win.height / 2 + 15.f);
+        addButton("Pieza", menu_selector(DecoEditorUI::onSave), win.height / 2 - 15.f);
 
         this->addChild(menu, 100);
         return true;
@@ -66,6 +67,28 @@ class $modify(DecoEditorUI, EditorUI) {
         if (data.empty()) return;
         m_editorLayer->createObjectsFromString(data, false, false);
         Notification::create("Deco lista (puedes deshacer)", NotificationIcon::Success)->show();
+    }
+
+    // Guarda como piezas A, B y C los objetos seleccionados, de izquierda a derecha.
+    void onSave(CCObject*) {
+        auto selected = this->getSelectedObjects();
+        if (!selected || selected->count() == 0 || selected->count() > 3) {
+            FLAlertLayer::create("Auto Deco", "Selecciona de 1 a 3 objetos de deco.", "OK")->show();
+            return;
+        }
+        std::vector<GameObject*> objects;
+        for (auto obj : CCArrayExt<GameObject*>(selected)) objects.push_back(obj);
+        std::sort(objects.begin(), objects.end(), [](GameObject* l, GameObject* r) {
+            return l->getPositionX() < r->getPositionX();
+        });
+
+        char const* keys[] = {"id-a", "id-b", "id-c"};
+        std::string msg = "Piezas guardadas:";
+        for (size_t i = 0; i < objects.size(); i++) {
+            Mod::get()->setSettingValue<int64_t>(keys[i], objects[i]->m_objectID);
+            msg += fmt::format(" {}={}", "ABC"[i], static_cast<int>(objects[i]->m_objectID));
+        }
+        Notification::create(msg, NotificationIcon::Success)->show();
     }
 
     void onNormal(CCObject*) {
