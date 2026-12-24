@@ -3,7 +3,7 @@
   "gd": { "android": "2.2091" },
   "id": "adrixnj12-ui.auto-deco",
   "name": "Auto Deco",
-  "version": "v1.0.1",
+  "version": "v1.0.2",
   "developer": "adrixnj12-ui",
   "description": "Auto deco normal y con IA (Gemini) en el editor.",
   "settings": {
