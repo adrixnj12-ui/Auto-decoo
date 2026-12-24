@@ -133,7 +133,7 @@ class $modify(DecoEditorUI, EditorUI) {
         auto req = web::WebRequest();
         req.header("x-goog-api-key", key);
         req.bodyJSON(body);
-        req.timeout(std::chrono::seconds(90));
+        req.timeout(asp::Duration::fromSecs(90));
 
         auto url = fmt::format(
             "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent",
